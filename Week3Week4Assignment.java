@@ -1,55 +1,44 @@
 import java.util.*;
 
-class Asset {
-    String name;
-    double returnRate;
-    double volatility;
-
-    Asset(String name, double r, double v) {
-        this.name = name;
-        this.returnRate = r;
-        this.volatility = v;
-    }
-}
-
 public class Week3Week4Assignment {
 
-    static void mergeSort(List<Asset> list, int l, int r) {
-        if (l < r) {
-            int m = (l + r) / 2;
-            mergeSort(list, l, m);
-            mergeSort(list, m + 1, r);
-            merge(list, l, m, r);
+    static int linearSearch(String[] arr, String target) {
+        int comparisons = 0;
+        for (int i = 0; i < arr.length; i++) {
+            comparisons++;
+            if (arr[i].equals(target)) {
+                System.out.println("Comparisons: " + comparisons);
+                return i;
+            }
         }
+        return -1;
     }
 
-    static void merge(List<Asset> list, int l, int m, int r) {
-        List<Asset> temp = new ArrayList<>();
-        int i = l, j = m + 1;
+    static int binarySearch(String[] arr, String target) {
+        int low = 0, high = arr.length - 1;
+        int comparisons = 0;
 
-        while (i <= m && j <= r) {
-            if (list.get(i).returnRate <= list.get(j).returnRate)
-                temp.add(list.get(i++));
+        while (low <= high) {
+            comparisons++;
+            int mid = (low + high) / 2;
+
+            if (arr[mid].equals(target)) {
+                System.out.println("Comparisons: " + comparisons);
+                return mid;
+            }
+            else if (arr[mid].compareTo(target) < 0)
+                low = mid + 1;
             else
-                temp.add(list.get(j++));
+                high = mid - 1;
         }
-
-        while (i <= m) temp.add(list.get(i++));
-        while (j <= r) temp.add(list.get(j++));
-
-        for (int k = 0; k < temp.size(); k++)
-            list.set(l + k, temp.get(k));
+        return -1;
     }
 
     public static void main(String[] args) {
-        List<Asset> list = new ArrayList<>();
-        list.add(new Asset("AAPL", 12, 5));
-        list.add(new Asset("TSLA", 8, 7));
-        list.add(new Asset("GOOG", 15, 4));
+        String[] arr = {"accA", "accB", "accB", "accC"};
+        Arrays.sort(arr);
 
-        mergeSort(list, 0, list.size() - 1);
-
-        for (Asset a : list)
-            System.out.println(a.name + " " + a.returnRate);
+        System.out.println("Linear: " + linearSearch(arr, "accB"));
+        System.out.println("Binary: " + binarySearch(arr, "accB"));
     }
 }
